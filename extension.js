@@ -7,7 +7,7 @@ import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {ShowAppsIcon} from 'resource:///org/gnome/shell/ui/dash.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import {planScroll, planScrollAll} from './plan.js';
+import {planScroll, rotateTo, syncOrder} from './plan.js';
 
 // Pausa entre pasos: deja terminar la animación de minimizar (~300 ms) y evita
 // que un giro largo recorra todas las ventanas de golpe.
@@ -30,7 +30,9 @@ export default class DockScroll extends Extension {
         this._lastStep = 0;
         this._halo = null;
         this._restoreId = 0;
-        this._stashed = [];
+        // Orden de recorrido por aplicación, y el de todas las ventanas.
+        this._orders = new Map();
+        this._lastActivated = null;
         // Se escucha en la fase de captura del escenario porque el icono del
         // dock consume el evento, y así no importa que el dock se rehaga.
         this._scrollId = global.stage.connect('captured-event::scroll',
@@ -41,7 +43,8 @@ export default class DockScroll extends Extension {
         global.stage.disconnect(this._scrollId);
         this._scrollId = 0;
         this._clearHalo();
-        this._stashed = [];
+        this._orders.clear();
+        this._lastActivated = null;
     }
 
     _onScroll(event) {
@@ -56,8 +59,8 @@ export default class DockScroll extends Extension {
         if (now - this._lastStep < STEP_MS) return Clutter.EVENT_STOP;
         this._lastStep = now;
         this._clearHalo();
-        if (showApps) this._stepAll(up);
-        else this._step(icon, up);
+        if (showApps) this._step('*', this._allWindows(), up, true);
+        else this._step(icon.app.get_id(), this._appWindows(icon), up, false);
         return Clutter.EVENT_STOP;
     }
 
@@ -85,19 +88,42 @@ export default class DockScroll extends Extension {
         }
     }
 
-    _step(icon, up) {
-        // Orden de creación: no cambia al activar o minimizar ventanas.
-        const windows = icon.getInterestingWindows()
+    // En orden de creación.
+    _appWindows(icon) {
+        return icon.getInterestingWindows()
             .sort((a, b) => a.get_stable_sequence() - b.get_stable_sequence());
-        const {activate, minimize} = planScroll(windows.map(w => ({
+    }
+
+    // Las del área de trabajo actual, de la del frente a la del fondo.
+    _allWindows() {
+        const types = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG];
+        const workspace = global.workspace_manager.get_active_workspace();
+        return global.display.sort_windows_by_stacking(workspace.list_windows()
+            .filter(w => !w.skip_taskbar && types.includes(w.get_window_type()) && w.can_minimize()))
+            .reverse();
+    }
+
+    _step(key, current, up, all) {
+        let windows = syncOrder(this._orders.get(key) ?? [], current);
+        // Si el usuario pasó a otra ventana por su cuenta, se empieza por ella.
+        const focused = windows.find(w => w.has_focus());
+        if (focused && focused !== this._lastActivated) windows = rotateTo(windows, focused);
+
+        const plan = planScroll(windows.map(w => ({
             minimized: w.minimized,
             focused: w.has_focus(),
             recent: w.get_user_time(),
-        })), up);
+        })), up, all);
+        const [activate, minimize, lead] =
+            [plan.activate, plan.minimize, plan.lead].map(i => i === null ? null : windows[i]);
+        this._orders.set(key, lead ? rotateTo(windows, lead) : windows);
+
         // Primero se activa: al revés, el foco saltaría un instante a otra app.
-        if (activate !== null) this._bringToFront(windows[activate]);
-        if (minimize !== null && windows[minimize].can_minimize()) windows[minimize].minimize();
+        if (activate) this._bringToFront(activate);
+        if (minimize?.can_minimize()) minimize.minimize();
+        if (activate || minimize) this._lastActivated = activate;
     }
+
     _bringToFront(window) {
         if (window.minimized) this._showHaloWhenRestored(window);
         else this._showHalo(window);
@@ -186,30 +212,5 @@ export default class DockScroll extends Extension {
         strip(0, height - HALO_GLOW, width, HALO_GLOW, 'vertical', 0, 0.6);
         strip(0, 0, HALO_GLOW, height, 'horizontal', 0.6, 0);
         strip(width - HALO_GLOW, 0, HALO_GLOW, height, 'horizontal', 0, 0.6);
-    }
-
-    _stepAll(up) {
-        const types = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG];
-        const workspace = global.workspace_manager.get_active_workspace();
-        const windows = global.display.sort_windows_by_stacking(workspace.list_windows()
-            .filter(w => !w.skip_taskbar && types.includes(w.get_window_type()) && w.can_minimize()));
-        const {activate, minimize} = planScrollAll(windows.map(w => ({
-            minimized: w.minimized,
-            focused: w.has_focus(),
-            recent: w.get_user_time(),
-            stashed: this._stashed.indexOf(w),
-            order: w.get_stable_sequence(),
-        })), up);
-        if (activate !== null) {
-            this._stashed = this._stashed.filter(w => w !== windows[activate]);
-            this._bringToFront(windows[activate]);
-        }
-        if (minimize !== null) {
-            // De paso se olvidan las ventanas que ya se cerraron.
-            const existing = new Set(global.get_window_actors().map(a => a.meta_window));
-            this._stashed = this._stashed.filter(w => existing.has(w) && w !== windows[minimize]);
-            this._stashed.push(windows[minimize]);
-            windows[minimize].minimize();
-        }
     }
 }

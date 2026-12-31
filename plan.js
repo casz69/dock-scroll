@@ -1,50 +1,41 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// Decide qué hacer con las ventanas de una app al girar la rueda.
-// `windows` va en orden fijo: [{minimized, focused, recent}], donde `recent`
-// es mayor cuanto más reciente fue su uso. Devuelve índices, o null.
-export function planScroll(windows, up) {
-    const none = {activate: null, minimize: null};
-    if (!windows.length) return none;
-
-    const current = windows.findIndex(w => w.focused && !w.minimized);
-    if (current < 0) {
-        // La app no está al frente: se trae su ventana más reciente. Hacia
-        // abajo no se abre nada que ya esté minimizado.
-        let best = null;
-        windows.forEach((w, i) => {
-            if (!up && w.minimized) return;
-            if (best === null || w.recent > windows[best].recent) best = i;
-        });
-        return {activate: best, minimize: null};
-    }
-    const next = [...windows.keys()].slice(1).map(step => (current + step) % windows.length);
-    if (up) return {activate: next[0] ?? null, minimize: null};
-
-    // Hacia abajo solo se pasa a ventanas que sigan abiertas: al minimizar la
-    // última quedan todas guardadas y no se vuelve a abrir ninguna.
-    return {activate: next.find(i => !windows[i].minimized) ?? null, minimize: current};
+// Lista girada para que empiece en `first`, sin alterar el orden relativo.
+export function rotateTo(list, first) {
+    const i = list.indexOf(first);
+    return i <= 0 ? [...list] : [...list.slice(i), ...list.slice(0, i)];
 }
 
-// Para el botón "Mostrar aplicaciones": una ventana por paso, entre todas las
-// del área de trabajo. `windows` va de la del fondo a la del frente; `stashed`
-// es el turno en que se guardó con la rueda (mayor = más tarde), o -1; `order`
-// es el orden de creación, que no cambia al pasar de una a otra.
-export function planScrollAll(windows, up) {
-    const open = [...windows.keys()].filter(i => !windows[i].minimized);
-    const focused = open.find(i => windows[i].focused) ?? null;
-    const front = focused ?? open.at(-1) ?? null;
-    if (!up) return {activate: null, minimize: front};
+// Pone al día el orden de recorrido: conserva el que había, quita las cerradas
+// y deja las nuevas al final, en el orden de `current`.
+export function syncOrder(previous, current) {
+    const kept = previous.filter(w => current.includes(w));
+    return [...kept, ...current.filter(w => !kept.includes(w))];
+}
 
-    // Se devuelve primero la última guardada, y al final las que ya estaban
-    // minimizadas por otro medio, de la más a la menos reciente.
-    const [last = null] = [...windows.keys()].filter(i => windows[i].minimized)
-        .sort((a, b) => windows[b].stashed - windows[a].stashed || windows[b].recent - windows[a].recent);
-    if (last !== null) return {activate: last, minimize: null};
+// Decide un paso de la rueda. `windows` va en el orden de recorrido, que es el
+// mismo al minimizar y al restaurar: [{minimized, focused, recent}], donde
+// `recent` es mayor cuanto más reciente fue su uso. `all` indica que son las
+// ventanas de todas las aplicaciones. Devuelve índices o null; `lead` es la
+// ventana en la que debe empezar el recorrido desde ahora.
+export function planScroll(windows, up, all = false) {
+    const none = {activate: null, minimize: null, lead: null};
+    const indices = [...windows.keys()];
+    const open = indices.filter(i => !windows[i].minimized);
+    const focused = open.find(i => windows[i].focused) ?? null;
+    const firstMinimized = indices.find(i => windows[i].minimized) ?? null;
+
+    if (focused === null && open.length && (!all || (up && firstMinimized === null))) {
+        // La aplicación no está al frente: primero se trae su ventana abierta
+        // más reciente.
+        const recent = open.reduce((a, b) => windows[b].recent > windows[a].recent ? b : a);
+        return {activate: recent, minimize: null, lead: recent};
+    }
+    if (!up) return {...none, minimize: open[0] ?? null, activate: open[1] ?? null};
+    if (firstMinimized !== null) return {...none, activate: firstMinimized};
+    if (windows.length < 2) return none;
 
     // Ya están todas abiertas: se pasea por ellas, dando la vuelta.
-    if (focused === null) return {activate: front, minimize: null};
-    const cycle = open.sort((a, b) => windows[a].order - windows[b].order);
-    const next = cycle[(cycle.indexOf(focused) + 1) % cycle.length];
-    return {activate: next === focused ? null : next, minimize: null};
+    const next = (focused + 1) % windows.length;
+    return {activate: next, minimize: null, lead: next};
 }

@@ -5,13 +5,14 @@ rueda del mouse sobre su icono en Ubuntu Dock.
 
 | | Varias ventanas | Una sola ventana |
 |---|---|---|
-| **Arriba** | Pasa a la siguiente y la abre si está minimizada | La abre si está minimizada |
-| **Abajo** | Minimiza la actual y pasa a la siguiente que siga abierta, hasta guardarlas todas | La minimiza |
+| **Abajo** | Minimiza una y pasa a la siguiente abierta, hasta guardarlas todas | La minimiza |
+| **Arriba** | Restaura las minimizadas de a una y luego pasea por las abiertas | La abre si está minimizada |
 
-Sobre el botón **Mostrar aplicaciones** recorre todas las ventanas del área de
-trabajo actual, una por paso: abajo minimiza la que está al frente; arriba vuelve
-a abrir la última guardada y, cuando ya no quedan minimizadas, pasea por las
-abiertas.
+El orden es el mismo en ambos sentidos: si se guardan A, B y C, vuelven A, B y C.
+El recorrido empieza por la ventana en uso.
+
+Sobre el botón **Mostrar aplicaciones** hace lo mismo con todas las ventanas del
+área de trabajo actual.
 
 La ventana que llega al frente queda rodeada un instante por un halo de luz. Si
 estaba minimizada, el halo aparece al terminar la animación de restaurar.
