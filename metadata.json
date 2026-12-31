@@ -1,0 +1,7 @@
+{
+  "uuid": "dock-scroll@casz.cl",
+  "name": "Dock Scroll",
+  "description": "Rueda del mouse sobre un icono de Ubuntu Dock: arriba abre la ventana siguiente; abajo minimiza la actual y pasa a la siguiente abierta, hasta guardarlas todas.",
+  "version": 2,
+  "shell-version": ["50"]
+}
