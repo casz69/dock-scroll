@@ -1,8 +1,10 @@
 {
   "uuid": "dock-scroll@casz.cl",
   "name": "Dock Scroll",
-  "description": "Rueda del mouse sobre un icono de Ubuntu Dock: arriba abre la ventana siguiente; abajo minimiza la actual y pasa a la siguiente abierta, hasta guardarlas todas. Sobre Mostrar aplicaciones, recorre todas las ventanas, una por paso.",
-  "version": 9,
+  "description": "Scroll over an Ubuntu Dock icon to minimize, restore and walk through the windows of that app, always in the same order. Scroll over Show Apps to do it with every window. The window that comes to the front is highlighted with a halo in the color of its app.",
+  "version-name": "1.0",
   "url": "https://github.com/casz69/dock-scroll",
+  "settings-schema": "org.gnome.shell.extensions.dock-scroll",
+  "gettext-domain": "dock-scroll",
   "shell-version": ["50"]
 }

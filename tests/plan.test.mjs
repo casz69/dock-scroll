@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {planScroll, rotateTo, syncOrder} from '../plan.js';
 
-// Escritorio simulado: aplica los pasos y anota qué pasa con cada ventana.
+// Simulated desktop: applies the steps and logs what happens to each window.
 class Desk {
     constructor(names, focus) {
         this.order = [...names];
@@ -31,26 +31,26 @@ class Desk {
 }
 
 for (const all of [false, true]) {
-    test(`mantiene el orden al bajar, subir y volver a bajar (todas=${all})`, () => {
+    test(`keeps the order down, up and down again (all=${all})`, () => {
         const d = new Desk('ABC', 'A');
         assert.equal(d.run('---', all), '-A>B -B>C -C');
         assert.equal(d.run('+++', all), '+A +B +C');
         assert.equal(d.run('---', all), '-A>B -B>C -C');
         assert.equal(d.run('+++', all), '+A +B +C');
     });
-    test(`empieza por la ventana en uso (todas=${all})`, () => {
+    test(`starts with the window in use (all=${all})`, () => {
         const d = new Desk('ABC', 'B');
         d.last = null;
         assert.equal(d.run('---+++', all), '-B>C -C>A -A +B +C +A');
         d.focus('C');
         assert.equal(d.run('---+++', all), '-C>A -A>B -B +C +A +B');
     });
-    test(`con todas abiertas pasea, y bajar parte de la que quedó al frente (todas=${all})`, () => {
+    test(`walks when all are open, and down starts with the front one (all=${all})`, () => {
         const d = new Desk('ABC', 'A');
         assert.equal(d.run('++++', all), '>B >C >A >B');
         assert.equal(d.run('---+++', all), '-B>C -C>A -A +B +C +A');
     });
-    test(`en los extremos no hace nada (todas=${all})`, () => {
+    test(`does nothing at the ends (all=${all})`, () => {
         const d = new Desk('A', 'A');
         assert.equal(d.run('+', all), '');
         assert.equal(d.run('--', all), '-A');
@@ -59,19 +59,19 @@ for (const all of [false, true]) {
         assert.deepEqual(planScroll([], false, all), {activate: null, minimize: null, lead: null});
     });
 }
-test('si la app no está al frente, primero trae su ventana abierta más reciente', () => {
+test('brings the most recent open window first when the app is not in front', () => {
     const d = new Desk('ABC', 'B');
     d.focused = null;
     assert.equal(d.run('+'), '>B');
     d.focused = null;
     assert.equal(d.run('--'), '>B -B>C');
 });
-test('en Mostrar aplicaciones sin foco, actúa directamente', () => {
+test('acts right away on Show Apps when nothing is focused', () => {
     const d = new Desk('ABC', 'A');
     d.focused = null;
     assert.equal(d.run('-', true), '-A>B');
 });
-test('syncOrder conserva el orden, quita las cerradas y agrega las nuevas al final', () => {
+test('syncOrder keeps the order, drops closed windows and appends new ones', () => {
     assert.deepEqual(syncOrder(['C', 'A', 'B'], ['A', 'B', 'D']), ['A', 'B', 'D']);
     assert.deepEqual(syncOrder(['C', 'A'], ['A', 'B', 'C']), ['C', 'A', 'B']);
 });

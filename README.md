@@ -1,32 +1,47 @@
 # Dock Scroll
 
-Extensión de GNOME Shell para manejar las ventanas de una aplicación con la
-rueda del mouse sobre su icono en Ubuntu Dock.
+[Español](README.es.md)
 
-| | Varias ventanas | Una sola ventana |
+GNOME Shell extension to handle the windows of an app by scrolling over its
+Ubuntu Dock icon.
+
+| | Several windows | A single window |
 |---|---|---|
-| **Abajo** | Minimiza una y pasa a la siguiente abierta, hasta guardarlas todas | La minimiza |
-| **Arriba** | Restaura las minimizadas de a una y luego pasea por las abiertas | La abre si está minimizada |
+| **Down** | Minimizes one and moves on to the next open one, until all are minimized | Minimizes it |
+| **Up** | Restores the minimized ones one by one, then walks through the open ones | Restores it if it is minimized |
 
-El orden es el mismo en ambos sentidos: si se guardan A, B y C, vuelven A, B y C.
-El recorrido empieza por la ventana en uso.
+The order is the same in both directions: if A, B and C are minimized, they come
+back as A, B and C. The walk starts with the window in use.
 
-Sobre el botón **Mostrar aplicaciones** hace lo mismo con todas las ventanas del
-área de trabajo actual.
+Over the **Show Apps** button it does the same with every window of the current
+workspace.
 
-La ventana que llega al frente queda rodeada un instante por un halo de luz. Si
-estaba minimizada, el halo aparece al terminar la animación de restaurar.
+The window that comes to the front is briefly surrounded by a halo in the color
+of its app's icon. If it was minimized, the halo appears when the restore
+animation ends.
 
-Si la aplicación no está al frente, el primer giro solo trae su ventana más
-reciente. Usa el minimizar y restaurar normales de GNOME, así que es compatible
-con efectos como Compiz alike magic lamp.
+If the app is not in front, the first scroll only brings up its most recent
+window. It uses GNOME's regular minimize and restore, so it works with effects
+such as Compiz alike magic lamp.
 
-## Requisitos
+## Preferences
 
-GNOME Shell 50 con Ubuntu Dock. Debería funcionar también con Dash to Dock, pero
-no se ha probado.
+```bash
+gnome-extensions prefs dock-scroll@casz.cl
+```
 
-## Instalación
+- Turn off scrolling over Show Apps, or change the pause between windows.
+- Turn off the halo, or change its color, intensity and duration. The custom
+  color is also used for apps with a colorless icon.
+
+Available in English and Spanish.
+
+## Requirements
+
+GNOME Shell 50 with Ubuntu Dock. It should also work with Dash to Dock, but that
+has not been tested.
+
+## Installation
 
 ```bash
 git clone https://github.com/casz69/dock-scroll.git
@@ -34,18 +49,21 @@ cd dock-scroll
 ./install.sh
 ```
 
-Cierra sesión, vuelve a entrar y actívala:
+Log out, log back in and enable it:
 
 ```bash
 gnome-extensions enable dock-scroll@casz.cl
 ```
 
-## Pruebas
+## Development
 
 ```bash
-node --test tests/plan.test.mjs
+node --test tests/*.test.mjs   # tests
+./install.sh --pack            # only builds the package in build/
 ```
 
-## Licencia
+To translate it, copy `po/dock-scroll.pot` to `po/<language>.po`.
+
+## License
 
 [GPL-3.0-or-later](LICENSE)

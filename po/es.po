@@ -1,0 +1,86 @@
+# Spanish translations for Dock package.
+# Copyright (C) 2026 THE Dock'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Dock Scroll package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dock Scroll\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 14:16-0300\n"
+"PO-Revision-Date: 2026-12-31 14:16-0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: prefs.js:19
+msgid "Scrolling"
+msgstr "Desplazamiento"
+
+#: prefs.js:21
+msgid "Every window on Show Apps"
+msgstr "Todas las ventanas en Mostrar aplicaciones"
+
+#: prefs.js:22
+msgid "Scroll over the Show Apps button to go through the windows of all apps"
+msgstr "Gira la rueda sobre el botón Mostrar aplicaciones para recorrer las ventanas de todas las aplicaciones"
+
+#: prefs.js:25
+msgid "Pause between windows"
+msgstr "Pausa entre ventanas"
+
+#: prefs.js:26
+msgid "In milliseconds. Lower is faster"
+msgstr "En milisegundos. Más bajo es más rápido"
+
+#: prefs.js:33
+msgid "Halo"
+msgstr "Halo"
+
+#: prefs.js:34
+msgid "Highlights the window that comes to the front"
+msgstr "Destaca la ventana que llega al frente"
+
+#: prefs.js:40
+msgid "Intensity"
+msgstr "Intensidad"
+
+#: prefs.js:41
+msgid "As a percentage"
+msgstr "En porcentaje"
+
+#: prefs.js:44
+msgid "Duration"
+msgstr "Duración"
+
+#: prefs.js:45
+msgid "In milliseconds"
+msgstr "En milisegundos"
+
+#: prefs.js:48
+msgid "Show halo"
+msgstr "Mostrar halo"
+
+#: prefs.js:77
+msgid "Color"
+msgstr "Color"
+
+#: prefs.js:78
+msgid "From each app’s icon"
+msgstr "Según cada icono"
+
+#: prefs.js:78
+msgid "Custom"
+msgstr "Personalizado"
+
+#: prefs.js:95
+msgid "Custom color"
+msgstr "Color personalizado"
+
+#: prefs.js:96
+msgid "Also used for apps with a colorless icon"
+msgstr "También se usa en las aplicaciones con icono sin color"

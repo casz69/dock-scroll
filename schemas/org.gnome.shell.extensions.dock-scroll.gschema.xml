@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.dock-scroll.HaloColorSource">
+    <value value="0" nick="app"/>
+    <value value="1" nick="custom"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.dock-scroll" path="/org/gnome/shell/extensions/dock-scroll/">
+    <key name="show-apps-enabled" type="b">
+      <default>true</default>
+      <summary>Scroll through every window on the Show Apps button</summary>
+    </key>
+    <key name="step-delay" type="i">
+      <range min="100" max="1000"/>
+      <default>350</default>
+      <summary>Minimum time between steps, in milliseconds</summary>
+    </key>
+    <key name="halo-enabled" type="b">
+      <default>true</default>
+      <summary>Surround the window that comes to the front with a halo</summary>
+    </key>
+    <key name="halo-color-source" enum="org.gnome.shell.extensions.dock-scroll.HaloColorSource">
+      <default>'app'</default>
+      <summary>Where the halo color comes from</summary>
+    </key>
+    <key name="halo-color" type="s">
+      <default>'rgb(63,224,208)'</default>
+      <summary>Custom halo color, also used for apps with a colorless icon</summary>
+    </key>
+    <key name="halo-intensity" type="i">
+      <range min="10" max="100"/>
+      <default>100</default>
+      <summary>Halo intensity, as a percentage</summary>
+    </key>
+    <key name="halo-duration" type="i">
+      <range min="200" max="3000"/>
+      <default>670</default>
+      <summary>Halo duration, in milliseconds</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Dock Scroll package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Dock Scroll\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 14:16-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: prefs.js:19
+msgid "Scrolling"
+msgstr ""
+
+#: prefs.js:21
+msgid "Every window on Show Apps"
+msgstr ""
+
+#: prefs.js:22
+msgid "Scroll over the Show Apps button to go through the windows of all apps"
+msgstr ""
+
+#: prefs.js:25
+msgid "Pause between windows"
+msgstr ""
+
+#: prefs.js:26
+msgid "In milliseconds. Lower is faster"
+msgstr ""
+
+#: prefs.js:33
+msgid "Halo"
+msgstr ""
+
+#: prefs.js:34
+msgid "Highlights the window that comes to the front"
+msgstr ""
+
+#: prefs.js:40
+msgid "Intensity"
+msgstr ""
+
+#: prefs.js:41
+msgid "As a percentage"
+msgstr ""
+
+#: prefs.js:44
+msgid "Duration"
+msgstr ""
+
+#: prefs.js:45
+msgid "In milliseconds"
+msgstr ""
+
+#: prefs.js:48
+msgid "Show halo"
+msgstr ""
+
+#: prefs.js:77
+msgid "Color"
+msgstr ""
+
+#: prefs.js:78
+msgid "From each app’s icon"
+msgstr ""
+
+#: prefs.js:78
+msgid "Custom"
+msgstr ""
+
+#: prefs.js:95
+msgid "Custom color"
+msgstr ""
+
+#: prefs.js:96
+msgid "Also used for apps with a colorless icon"
+msgstr ""
