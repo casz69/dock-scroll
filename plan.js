@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// The list rotated to start at `first`, keeping the relative order.
-export function rotateTo(list, first) {
-    const i = list.indexOf(first);
-    return i <= 0 ? [...list] : [...list.slice(i), ...list.slice(0, i)];
+// The list with `item` moved to the front.
+export function moveToFront(list, item) {
+    return [item, ...list.filter(x => x !== item)];
 }
 
 // Updates the walking order: keeps the previous one, drops closed windows and
@@ -13,28 +12,29 @@ export function syncOrder(previous, current) {
     return [...kept, ...current.filter(w => !kept.includes(w))];
 }
 
-// Decides one wheel step. `windows` is in walking order, which is the same for
-// minimizing and restoring: [{minimized, focused, recent}], where `recent` is
-// greater the later the window was used. `all` means the windows belong to
-// every app. Returns indices or null; `lead` is the window the walk has to
-// start at from now on.
+// Decides one wheel step. `windows` is a queue that starts at the window in use:
+// [{minimized, focused, recent}], where `recent` is greater the later the window
+// was used. Down sends the first open one to the back; up brings the last one
+// to the front, so each step up undoes a step down. `all` means the windows
+// belong to every app. Returns the indices to activate and minimize, or null,
+// and the queue that results, as indices.
 export function planScroll(windows, up, all = false) {
-    const none = {activate: null, minimize: null, lead: null};
-    const indices = [...windows.keys()];
-    const open = indices.filter(i => !windows[i].minimized);
-    const focused = open.find(i => windows[i].focused) ?? null;
-    const firstMinimized = indices.find(i => windows[i].minimized) ?? null;
+    const queue = [...windows.keys()];
+    const open = queue.filter(i => !windows[i].minimized);
+    const minimized = queue.filter(i => windows[i].minimized);
+    const bring = i => ({activate: i, minimize: null, order: moveToFront(queue, i)});
 
-    if (focused === null && open.length && (!all || (up && firstMinimized === null))) {
+    if (open.length && !open.some(i => windows[i].focused) && (!all || (up && !minimized.length))) {
         // The app is not in front: bring its most recent open window first.
-        const recent = open.reduce((a, b) => windows[b].recent > windows[a].recent ? b : a);
-        return {activate: recent, minimize: null, lead: recent};
+        return bring(open.reduce((a, b) => windows[b].recent > windows[a].recent ? b : a));
     }
-    if (!up) return {...none, minimize: open[0] ?? null, activate: open[1] ?? null};
-    if (firstMinimized !== null) return {...none, activate: firstMinimized};
-    if (windows.length < 2) return none;
-
-    // Everything is open already: walk through the windows, wrapping around.
-    const next = (focused + 1) % windows.length;
-    return {activate: next, minimize: null, lead: next};
+    if (up) {
+        if (minimized.length) return bring(minimized.at(-1));
+        // Everything is open already: walk through the windows.
+        if (queue.length > 1) return bring(queue.at(-1));
+    } else if (open.length) {
+        const [first, next = null] = open;
+        return {activate: next, minimize: first, order: [...queue.filter(i => i !== first), first]};
+    }
+    return {activate: null, minimize: null, order: queue};
 }

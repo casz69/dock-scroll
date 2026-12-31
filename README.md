@@ -8,7 +8,7 @@ Ubuntu Dock icon.
 ![Walking through, minimizing and restoring windows by scrolling over the dock](docs/demo.gif)
 
 Ubuntu Dock can already cycle through the windows of an app by scrolling. Dock
-Scroll adds minimizing and restoring them in order, every window from Show Apps,
+Scroll adds minimizing and restoring them in reverse, every window from Show Apps,
 and a halo that shows which one came to the front.
 
 | | Several windows | A single window |
@@ -16,8 +16,8 @@ and a halo that shows which one came to the front.
 | **Down** | Minimizes one and moves on to the next open one, until all are minimized | Minimizes it |
 | **Up** | Restores the minimized ones one by one, then walks through the open ones | Restores it if it is minimized |
 
-The order is the same in both directions: if A, B and C are minimized, they come
-back as A, B and C. The walk starts with the window in use.
+Each step up undoes a step down: if A, B and C are minimized, they come back as C,
+B and A, and you end where you started. The walk starts with the window in use.
 
 Over the **Show Apps** button it does the same with every window of the current
 workspace.

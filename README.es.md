@@ -8,7 +8,7 @@ rueda del mouse sobre su icono en Ubuntu Dock.
 ![Recorrer, minimizar y restaurar ventanas con la rueda sobre el dock](docs/demo.gif)
 
 Ubuntu Dock ya permite pasar entre las ventanas de una aplicación con la rueda.
-Dock Scroll agrega minimizarlas y restaurarlas en orden, recorrer todas las
+Dock Scroll agrega minimizarlas y restaurarlas en orden inverso, recorrer todas las
 ventanas desde Mostrar aplicaciones y un halo que muestra cuál llegó al frente.
 
 | | Varias ventanas | Una sola ventana |
@@ -16,8 +16,8 @@ ventanas desde Mostrar aplicaciones y un halo que muestra cuál llegó al frente
 | **Abajo** | Minimiza una y pasa a la siguiente abierta, hasta guardarlas todas | La minimiza |
 | **Arriba** | Restaura las minimizadas de a una y luego pasea por las abiertas | La abre si está minimizada |
 
-El orden es el mismo en ambos sentidos: si se guardan A, B y C, vuelven A, B y C.
-El recorrido empieza por la ventana en uso.
+Cada giro hacia arriba deshace uno hacia abajo: si se guardan A, B y C, vuelven C, B
+y A, y terminas donde empezaste. El recorrido empieza por la ventana en uso.
 
 Sobre el botón **Mostrar aplicaciones** hace lo mismo con todas las ventanas del
 área de trabajo actual.

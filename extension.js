@@ -10,7 +10,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {ShowAppsIcon} from 'resource:///org/gnome/shell/ui/dash.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {dominantColor} from './color.js';
-import {planScroll, rotateTo, syncOrder} from './plan.js';
+import {moveToFront, planScroll, syncOrder} from './plan.js';
 
 const HALO_FADE_IN_SHARE = 0.18;
 const HALO_BORDER = 3;
@@ -123,16 +123,16 @@ export default class DockScroll extends Extension {
         let windows = syncOrder(this._orders.get(key) ?? [], current);
         // If the user moved to another window by other means, start with it.
         const focused = windows.find(w => w.has_focus());
-        if (focused && focused !== this._lastActivated) windows = rotateTo(windows, focused);
+        if (focused && focused !== this._lastActivated) windows = moveToFront(windows, focused);
 
         const plan = planScroll(windows.map(w => ({
             minimized: w.minimized,
             focused: w.has_focus(),
             recent: w.get_user_time(),
         })), up, all);
-        const [activate, minimize, lead] =
-            [plan.activate, plan.minimize, plan.lead].map(i => i === null ? null : windows[i]);
-        this._orders.set(key, lead ? rotateTo(windows, lead) : windows);
+        const [activate, minimize] =
+            [plan.activate, plan.minimize].map(i => i === null ? null : windows[i]);
+        this._orders.set(key, plan.order.map(i => windows[i]));
 
         // Activate first: otherwise the focus would jump to another app for a moment.
         if (activate) this._bringToFront(activate);
