@@ -25,3 +25,26 @@ export function planScroll(windows, up) {
     // última quedan todas guardadas y no se vuelve a abrir ninguna.
     return {activate: next.find(i => !windows[i].minimized) ?? null, minimize: current};
 }
+
+// Para el botón "Mostrar aplicaciones": una ventana por paso, entre todas las
+// del área de trabajo. `windows` va de la del fondo a la del frente; `stashed`
+// es el turno en que se guardó con la rueda (mayor = más tarde), o -1; `order`
+// es el orden de creación, que no cambia al pasar de una a otra.
+export function planScrollAll(windows, up) {
+    const open = [...windows.keys()].filter(i => !windows[i].minimized);
+    const focused = open.find(i => windows[i].focused) ?? null;
+    const front = focused ?? open.at(-1) ?? null;
+    if (!up) return {activate: null, minimize: front};
+
+    // Se devuelve primero la última guardada, y al final las que ya estaban
+    // minimizadas por otro medio, de la más a la menos reciente.
+    const [last = null] = [...windows.keys()].filter(i => windows[i].minimized)
+        .sort((a, b) => windows[b].stashed - windows[a].stashed || windows[b].recent - windows[a].recent);
+    if (last !== null) return {activate: last, minimize: null};
+
+    // Ya están todas abiertas: se pasea por ellas, dando la vuelta.
+    if (focused === null) return {activate: front, minimize: null};
+    const cycle = open.sort((a, b) => windows[a].order - windows[b].order);
+    const next = cycle[(cycle.indexOf(focused) + 1) % cycle.length];
+    return {activate: next === focused ? null : next, minimize: null};
+}

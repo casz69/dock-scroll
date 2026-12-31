@@ -1,8 +1,8 @@
 {
   "uuid": "dock-scroll@casz.cl",
   "name": "Dock Scroll",
-  "description": "Rueda del mouse sobre un icono de Ubuntu Dock: arriba abre la ventana siguiente; abajo minimiza la actual y pasa a la siguiente abierta, hasta guardarlas todas.",
-  "version": 2,
+  "description": "Rueda del mouse sobre un icono de Ubuntu Dock: arriba abre la ventana siguiente; abajo minimiza la actual y pasa a la siguiente abierta, hasta guardarlas todas. Sobre Mostrar aplicaciones, recorre todas las ventanas, una por paso.",
+  "version": 8,
   "url": "https://github.com/casz69/dock-scroll",
   "shell-version": ["50"]
 }
