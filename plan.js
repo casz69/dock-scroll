@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Decide qué hacer con las ventanas de una app al girar la rueda.
 // `windows` va en orden fijo: [{minimized, focused, recent}], donde `recent`
 // es mayor cuanto más reciente fue su uso. Devuelve índices, o null.
