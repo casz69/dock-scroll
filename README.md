@@ -5,6 +5,8 @@
 GNOME Shell extension to handle the windows of an app by scrolling over its
 Ubuntu Dock icon.
 
+![Walking through, minimizing and restoring windows by scrolling over the dock](docs/demo.gif)
+
 | | Several windows | A single window |
 |---|---|---|
 | **Down** | Minimizes one and moves on to the next open one, until all are minimized | Minimizes it |
@@ -67,3 +69,6 @@ To translate it, copy `po/dock-scroll.pot` to `po/<language>.po`.
 ## License
 
 [GPL-3.0-or-later](LICENSE)
+
+Wallpaper in the demo: "Big Dipper" by mizuno-as, from the Ubuntu wallpapers,
+CC BY-SA 4.0.

@@ -5,6 +5,8 @@
 Extensión de GNOME Shell para manejar las ventanas de una aplicación con la
 rueda del mouse sobre su icono en Ubuntu Dock.
 
+![Recorrer, minimizar y restaurar ventanas con la rueda sobre el dock](docs/demo.gif)
+
 | | Varias ventanas | Una sola ventana |
 |---|---|---|
 | **Abajo** | Minimiza una y pasa a la siguiente abierta, hasta guardarlas todas | La minimiza |
@@ -67,3 +69,6 @@ Para traducirla, copia `po/dock-scroll.pot` a `po/<idioma>.po`.
 ## Licencia
 
 [GPL-3.0-or-later](LICENSE)
+
+Fondo de pantalla de la demostración: "Big Dipper" de mizuno-as, de los fondos de
+Ubuntu, CC BY-SA 4.0.
